@@ -300,7 +300,7 @@ const profiles: Record<string, McpServerProfile> = {
     isDemoProfile: true,
     protocol: "MCP",
     suggestedAuth: "oauth2",
-    tools: jiraTools,
+    tools: jiraTools.slice(0, 6),
   },
   asana: {
     id: "asana",
