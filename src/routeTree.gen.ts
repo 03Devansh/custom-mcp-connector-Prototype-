@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConnectorsKeyRouteImport } from './routes/connectors.$key'
+import { Route as ConnectorsNewRouteImport } from './routes/connectors.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConnectorsKeyRoute = ConnectorsKeyRouteImport.update({
+  id: '/connectors/$key',
+  path: '/connectors/$key',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectorsNewRoute = ConnectorsNewRouteImport.update({
+  id: '/connectors/new',
+  path: '/connectors/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/connectors/$key': typeof ConnectorsKeyRoute
+  '/connectors/new': typeof ConnectorsNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/connectors/$key': typeof ConnectorsKeyRoute
+  '/connectors/new': typeof ConnectorsNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/connectors/$key': typeof ConnectorsKeyRoute
+  '/connectors/new': typeof ConnectorsNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/connectors/$key' | '/connectors/new'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/connectors/$key' | '/connectors/new'
+  id: '__root__' | '/' | '/connectors/$key' | '/connectors/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConnectorsKeyRoute: typeof ConnectorsKeyRoute
+  ConnectorsNewRoute: typeof ConnectorsNewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/connectors/$key': {
+      id: '/connectors/$key'
+      path: '/connectors/$key'
+      fullPath: '/connectors/$key'
+      preLoaderRoute: typeof ConnectorsKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connectors/new': {
+      id: '/connectors/new'
+      path: '/connectors/new'
+      fullPath: '/connectors/new'
+      preLoaderRoute: typeof ConnectorsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConnectorsKeyRoute: ConnectorsKeyRoute,
+  ConnectorsNewRoute: ConnectorsNewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
