@@ -1,6 +1,3 @@
-from pathlib import Path
-
-readme = """# Custom Connectors for AI Workflows
 
 **A product prototype for connecting external APIs and MCP servers to AI agents.**
 
@@ -160,24 +157,8 @@ This distinction is intentional: the prototype is designed to make the product f
 - Vite
 - Tailwind CSS
 
-## Run locally
 
-You need Node.js and npm installed.
-
-```bash
-git clone https://github.com/03Devansh/custom-mcp-connector.git
-cd custom-mcp-connector
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite in your terminal.
-
----
 
 *Built as a product prototype for Custom Connectors in AEW (Agentic Execution Workflows), an AI workflow automation platform.*
 """
 
-path = Path("/mnt/data/README.md")
-path.write_text(readme, encoding="utf-8")
-print(f"Created {path}")
